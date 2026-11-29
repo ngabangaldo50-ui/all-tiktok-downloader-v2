@@ -168,29 +168,18 @@ async function downloadVideo(){
  result.textContent="Menghubungkan ke layanan downloader...";
 
  try{
-  // Hubungkan dengan backend downloader milikmu.
-  const response=await fetch("/api/download",{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({url:url})
-  });
-
-  if(!response.ok) throw new Error("API belum tersedia");
-
-  const data=await response.json();
-
-  if(!data.download_url) throw new Error("Link download tidak ditemukan");
-
+  const response = await fetch("https://www.tikwm.com/api/?url=" + encodeURIComponent(url));
+  const data = await response.json();
+  if(data.code != 0) throw new Error("Link tidak ditemukan");
   const link=document.createElement("a");
-  link.href=data.download_url;
+  link.href=data.data.play;
   link.target="_blank";
   link.rel="noopener";
   link.textContent="KLIK DI SINI UNTUK DOWNLOAD";
   result.replaceChildren(link);
-
- }catch(error){
-  result.textContent="Layanan downloader belum terhubung. Backend API perlu dipasang terlebih dahulu.";
- }finally{
+}catch(error){
+  result.textContent="Gagal: " + error.message;
+}}finally{
   button.disabled=false;
   button.textContent="DOWNLOAD VIDEO";
  }
