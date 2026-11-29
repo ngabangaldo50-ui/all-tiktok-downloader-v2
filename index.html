@@ -179,7 +179,7 @@ async function downloadVideo(){
   result.replaceChildren(link);
 }catch(error){
   result.textContent="Gagal: " + error.message;
-}}finally{
+}finally{
   button.disabled=false;
   button.textContent="DOWNLOAD VIDEO";
  }
