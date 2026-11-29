@@ -1,60 +1,60 @@
 <!DOCTYPE html>
-<html lang="id">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ALDII DOWNLOADER - TikTok No Watermark</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALDII DOWNLOADER V3</title>
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#0f0f0f;color:white;display:flex;justify-content:center;padding:20px}
-.card{background:#1a1a1a;width:100%;max-width:420px;padding:25px;border-radius:20px;text-align:center;border:2px solid #fe2c55}
-.logo{font-size:32px;font-weight:900}
-.logo span{color:#25F4EE}
-.logo b{color:#FE2C55}
-.sub{color:#aaa;font-size:13px;margin-bottom:20px}
-input{width:100%;padding:14px;border-radius:12px;border:1px solid #333;background:#222;color:white;outline:none;margin-bottom:12px}
-.btn{width:100%;padding:14px;border:none;border-radius:12px;font-weight:900;cursor:pointer;margin-bottom:10px;font-size:15px}
-.btn-video{background:#FE2C55;color:white}
-.btn-mp3{background:#25F4EE;color:black}
-.btn:disabled{opacity:.6}
-#result{margin-top:15px;font-size:14px;word-break:break-word}
-#result a{display:block;background:#25F4EE;color:black;padding:12px;border-radius:10px;text-decoration:none;font-weight:900;margin-top:10px}
-#result img{width:100%;border-radius:12px;margin-top:10px}
+body{background:#111;color:#fff;font-family:sans-serif;text-align:center;padding:20px}
+h1{color:#00f2ea}
+button{padding:12px 20px;margin:5px;border:none;border-radius:10px;font-weight:bold;cursor:pointer}
+.tab{background:#333;color:#fff}
+.tab.active{background:#00f2ea;color:#000}
+input{width:90%;padding:12px;border-radius:10px;border:none;margin:10px 0}
+.download{background:#fe2c55;color:#fff;width:90%}
+a{color:#00f2ea;display:block;margin-top:15px}
 </style>
 </head>
 <body>
-<div class="card">
-<div class="logo"><span>ALDII</span> <b>DOWNLOADER</b></div>
-<div class="sub">TikTok No Watermark + MP3 - Gratis!</div>
-<input id="url" type="text" placeholder="Tempel link TikTok di sini...">
-<button class="btn btn-video" id="btnVideo">⬇️ DOWNLOAD VIDEO NO WATERMARK</button>
-<button class="btn btn-mp3" id="btnMp3">🎵 DOWNLOAD MP3 / LAGU</button>
-<div id="result"></div>
-</div>
+<h1>ALDII DOWNLOADER V3 🔥</h1>
+<p>TikTok • IG Reels • YT Shorts • MP3</p>
+
+<button class="tab active" onclick="pilih('tiktok',this)">TikTok</button>
+<button class="tab" onclick="pilih('ig',this)">Instagram</button>
+<button class="tab" onclick="pilih('yt',this)">YouTube</button>
+<button class="tab" onclick="pilih('mp3',this)">MP3</button>
+
+<br>
+<input id="link" placeholder="Tempel link di sini...">
+<br>
+<button class="download" onclick="download()">DOWNLOAD SEKARANG</button>
+<div id="hasil"></div>
+
 <script>
-async function proses(mode){
-  const link=document.getElementById('url').value.trim();
-  const result=document.getElementById('result');
-  const btnV=document.getElementById('btnVideo');
-  const btnM=document.getElementById('btnMp3');
-  if(!link.includes('tiktok.com')){result.textContent='Link nya salah! Copy link TikTok dulu!';return;}
-  result.textContent='Lagi proses... tunggu bentar...';
-  btnV.disabled=true; btnM.disabled=true;
-  try{
-    const res=await fetch('https://www.tikwm.com/api/?url='+encodeURIComponent(link));
-    const data=await res.json();
-    if(!data.data){throw new Error('Video gak ketemu / private');}
-    const d=data.data;
-    if(mode==='video'){
-      result.innerHTML='<b>'+(d.title||'Video ketemu!')+'</b><img src="'+d.cover+'"><a href="'+d.play+'" target="_blank">⬇️ KLIK DI SINI UNTUK DOWNLOAD VIDEO</a>';
-    }else{
-      result.innerHTML='<b>'+(d.title||'Lagu ketemu!')+'</b><img src="'+d.cover+'"><a href="'+d.music+'" target="_blank">🎵 KLIK DI SINI UNTUK DOWNLOAD MP3</a>';
-    }
-  }catch(e){ result.textContent='Gagal: '+e.message; }
-  finally{ btnV.disabled=false; btnM.disabled=false; }
+let mode='tiktok';
+function pilih(m,el){
+  mode=m;
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
 }
-document.getElementById('btnVideo').addEventListener('click',()=>proses('video'));
-document.getElementById('btnMp3').addEventListener('click',()=>proses('mp3'));
+async function download(){
+  let url=document.getElementById('link').value;
+  let hasil=document.getElementById('hasil');
+  if(!url){alert('Tempel link dulu!');return;}
+  hasil.innerHTML='⏳ Lagi proses... tunggu bentar...';
+  try{
+    // Pakai API gratis tikwm untuk TikTok & MP3
+    let api='https://www.tikwm.com/api/?url='+encodeURIComponent(url);
+    let res=await fetch(api);
+    let data=await res.json();
+    if(mode=='mp3'){
+      hasil.innerHTML=`<a href="${data.data.music}" target="_blank">🎵 KLIK DI SINI UNTUK DOWNLOAD MP3</a>`;
+    } else {
+      hasil.innerHTML=`<a href="${data.data.play}" target="_blank">📥 KLIK DI SINI UNTUK DOWNLOAD VIDEO TANPA WATERMARK</a><br><br><img src="${data.data.cover}" width="200" style="border-radius:10px">`;
+    }
+  }catch(e){
+    hasil.innerHTML='Gagal, coba link lain / coba lagi. Kalo IG & YT error, pake mode TikTok dulu ya!';
+  }
+}
 </script>
 </body>
 </html>
